@@ -92,6 +92,26 @@ app.put("/aluno/:id", (req, res) => {
     res.status(200).json(alunos[indice]);
 });
 
+app.patch("/aluno/:id", (req, res) => {
+    const id = Number(req.params.id);
+
+    const aluno = alunos.find(a => a.id === id);
+
+    if(!aluno) {
+        return res.status(404).json({
+            mensagem: "Aluno não encontrado"
+        });
+    }
+
+    const { nome, email, turma } = req.body;
+
+    aluno.nome = nome || aluno.nome;
+    aluno.email = email || aluno.email;
+    aluno.turma = turma || aluno.turma;
+
+    res.status(200).json(aluno);
+});
+
 // DELETE - Excluir aluno
 app.delete("/aluno/:id", (req, res) => {
     const id = Number(req.params.id);
